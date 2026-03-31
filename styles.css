@@ -1,0 +1,105 @@
+/*RESET BASICO(Para tirar as margens do navegador e o site não ficar torto)*/
+*{
+margin:0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+}
+
+body {
+    background-color: #1a1a1a; /*Fundo escuro para descatar os hambugueres */
+    color: #fff;
+    padding: 20px;
+}
+
+/* BOTÕES NA PARTE SUPERIOR */
+div {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+button {
+    background-color: #d35400; /* Laranja hambúrguer */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 14px;
+    transition: background-color 0.2s;
+
+}
+
+button:hover {
+    background-color: #e67e22;  /*Laranja mais claro no hover */
+}
+
+/*PAINEL DOS HAMBURGUERES (Aqui a magica acontece) */
+ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;  /* Para se houver 6+, pula para baixo */
+    justify-content: center; /* Centraliza o painel na tela */
+    gap: 20px;
+    padding: 0;
+}
+
+/* CADA CARD DE HAMBURGUER */
+li {
+    background-color: #333;  /* Fundo do card */
+    border-radius: 8px;
+    overflow: hidden;
+    width: 250px;  /* Largura fixa para caber 5 confortavelmente lado a lado */
+    box-shadow: 0 4px 6px rgba(0,0,0,0,3);
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+li:hover {
+    transform: translateY (-5px);  /*Efeito de flutuar */
+    transform: scale(1.05); /* Faz o hambúrguer "crescer" um pouquinho */
+    box-shadow: 0 10px 20px  rgba(0,0,0,0,5);  /* Aumenta a sombra para parecer que subiu*/
+    cursor: pointer; /* Transforma a seta do mouse na mãozinha de clicar */
+
+}
+
+/* Efeito suave para dar tranco */
+li {
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* MATANDO O BUG DA IMAGEM GIGANTE */
+li img {
+    width: 100%;  /*A imagem vai ocupar 100% da largura do card (250px)*/
+    max-width: 100%; /* Garantia extra para não estourar */
+    height: 180px; /* Força uma altura para todas as imagens ficarem iguais */
+    object-fit: cover; /* Recorta a imagem para preencher sem distorcer */
+    display: block;
+    
+}
+
+/* TEXTOS DENTRO DO CARD */
+    li p {
+        padding: 5px 15px;
+        margin: 0;
+
+    }
+
+    li p:first-of-type { /*Nome do hambúrguer (X-Bacon Egg) */
+        font-weight: bold;
+        font-size: 18px;
+        color: #fff;
+        margin-top: 10px;
+        
+    }
+
+    li p:last-of-type { /*Preço (R$ 30,00) */
+    color: #f1c40f;  /*Amarelo ouro */
+    font-size: 20px;
+    font-weight: bold;
+    padding-bottom: 15px;
+    }
